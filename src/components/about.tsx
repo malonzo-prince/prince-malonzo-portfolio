@@ -31,7 +31,7 @@ export function About() {
             title="I build software and make sure it works."
           />
         </Reveal>
-        <Reveal className="about-copy">
+        <Reveal className="about-copy bento-card">
           <p>
             I’m Prince, a full-stack developer based in Manila. I graduated magna cum laude from
             National University – Mall of Asia with a BS in Information Technology, specializing in

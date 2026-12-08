@@ -11,7 +11,7 @@ test("desktop page shows resume content, featured project, and GitHub activity",
       errors.push(message.text());
   });
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Prince Barachiel Malonzo.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Prince Barachiel Malonzo");
   await expect(page.locator(".portrait-image")).toBeVisible();
 
   const experience = page.locator("#experience");
@@ -69,12 +69,54 @@ test("desktop page shows resume content, featured project, and GitHub activity",
   expect(errors).toEqual([]);
 });
 
-test("theme toggle persists across reloads", async ({ page }) => {
+test("command palette opens with the keyboard, filters, and runs actions", async ({ page }) => {
   await page.goto("/");
-  await page.emulateMedia({ colorScheme: "light" });
-  await page.getByRole("button", { name: "Toggle light and dark theme" }).first().click();
+  await page.keyboard.press("Control+K");
+  const palette = page.getByRole("dialog", { name: "Command menu" });
+  await expect(palette).toBeVisible();
+  const search = palette.getByRole("combobox", { name: "Search commands" });
+  await expect(search).toBeFocused();
+
+  await search.fill("condo");
+  const options = palette.getByRole("option");
+  await expect(options).toHaveCount(2);
+  await expect(options.first()).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("ArrowDown");
+  await expect(options.nth(1)).toHaveAttribute("aria-selected", "true");
+  await expect(search).toHaveAttribute(
+    "aria-activedescendant",
+    (await options.nth(1).getAttribute("id"))!,
+  );
+
+  await search.fill("zzzz");
+  await expect(palette.getByText("No results", { exact: false })).toBeVisible();
+
+  await search.fill("experience");
+  await page.keyboard.press("Enter");
+  await expect(palette).toHaveCount(0);
+  await expect(page).toHaveURL(/#experience$/);
+  await expect(page.locator("#experience")).toBeInViewport();
+
+  await page.getByRole("button", { name: "Open command menu" }).first().click();
+  await expect(palette).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(palette).toHaveCount(0);
+
+  await page.keyboard.press("Control+K");
+  await palette.getByRole("combobox").fill("light mode");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("html")).toHaveClass(/light/);
+  await expect(palette).toBeVisible();
+});
+
+test("dark is the default theme and the toggle persists across reloads", async ({ page }) => {
+  await page.goto("/");
   await expect(page.locator("html")).toHaveClass(/dark/);
+  await page.getByRole("button", { name: "Toggle light and dark theme" }).first().click();
+  await expect(page.locator("html")).toHaveClass(/light/);
   await page.reload();
+  await expect(page.locator("html")).toHaveClass(/light/);
+  await page.getByRole("button", { name: "Toggle light and dark theme" }).first().click();
   await expect(page.locator("html")).toHaveClass(/dark/);
   await page.screenshot({
     path: "test-results/portfolio-desktop-dark.png",

@@ -23,7 +23,7 @@ npm run build
 npm start
 ```
 
-The browser suite uses an installed Google Chrome in an isolated test profile. It checks resume content (experience, featured project, skills, education), mobile layouts from 320px to 1440px, theme persistence, GitHub calendar keyboard navigation, resume downloads, metadata, contact errors, and WCAG A/AA rules using axe. The invalid-request check expects EmailJS to be configured; without it the endpoint answers 503. It does not send real emails. Install Chrome if it is missing, or adjust `channel` in `playwright.config.ts` to your installed browser.
+The browser suite uses an installed Google Chrome in an isolated test profile. It checks the command palette, the dark default theme, resume content (experience, featured project, skills, education), mobile layouts from 320px to 1440px, theme persistence, GitHub calendar keyboard navigation, resume downloads, metadata, contact errors, and WCAG A/AA rules using axe. The invalid-request check expects EmailJS to be configured; without it the endpoint answers 503. It does not send real emails. Install Chrome if it is missing, or adjust `channel` in `playwright.config.ts` to your installed browser.
 
 ## Content and assets
 
@@ -36,6 +36,10 @@ The browser suite uses an installed Google Chrome in an isolated test profile. I
 - Freelance availability is shown in the hero. Edit `profile.availability` to update it.
 - The National University shield is served locally from `public/images/national-university-logo.webp`. It is the unmodified 2× logo asset from [the university's official website](https://www.nu.edu.ph/).
 - The old `/project-builder` link redirects to the contact section. The project builder, client stories, and sample concept projects were removed in December 2026.
+
+## Command palette
+
+Press **Ctrl K** (or **⌘ K** on Mac), or use the **Quick actions** button in the header or hero, to open a searchable command menu. Visitors can jump to any section, open ImmaCare or CondoEase, request a mobile app, copy the email address, send an email, download the resume, open LinkedIn or GitHub, and switch the theme. Arrow keys, Home, End, Enter, and Escape work as expected; it follows the ARIA combobox and listbox pattern. Commands are defined in `src/components/command-palette.tsx` and are built from `src/content/portfolio.ts`, so new projects appear automatically.
 
 ## GitHub contribution calendar
 

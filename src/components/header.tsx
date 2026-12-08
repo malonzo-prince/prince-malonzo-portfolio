@@ -5,6 +5,7 @@ import { useTheme } from "next-themes";
 import { Download, Menu, Moon, Sun } from "lucide-react";
 import { navigation, profile } from "@/content/portfolio";
 import { Button } from "@/components/ui/button";
+import { CommandPalette, CommandPaletteTrigger } from "@/components/command-palette";
 import {
   Dialog,
   DialogClose,
@@ -35,7 +36,7 @@ export function Brand() {
   return (
     <a href="#home" className="brand" aria-label="Prince Malonzo, back to top">
       <span className="brand-mark" aria-hidden="true">
-        PM
+        pm<span>.</span>
       </span>
       <span className="brand-name">Prince Malonzo</span>
     </a>
@@ -83,6 +84,7 @@ export function Header() {
           })}
         </nav>
         <div className="header-actions">
+          <CommandPaletteTrigger />
           <ThemeToggle />
           <Button asChild size="sm" className="header-resume">
             <a href={profile.resume} download>
@@ -123,6 +125,7 @@ export function Header() {
           </Dialog>
         </div>
       </div>
+      <CommandPalette />
     </header>
   );
 }
