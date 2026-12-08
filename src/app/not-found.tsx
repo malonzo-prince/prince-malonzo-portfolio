@@ -5,12 +5,11 @@ import { Button } from "@/components/ui/button";
 export default function NotFound() {
   return (
     <main className="not-found">
-      <span className="eyebrow">404 / A small detour</span>
+      <span className="eyebrow">404</span>
       <h1>
-        This page took
-        <br />a different path<span className="accent">.</span>
+        Page not found<span className="accent">.</span>
       </h1>
-      <p>Let’s get you back to the good stuff.</p>
+      <p>The page you’re looking for doesn’t exist or has moved.</p>
       <Button asChild>
         <Link href="/">
           Back to the portfolio

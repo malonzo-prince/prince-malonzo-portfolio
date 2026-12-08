@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 export const buttonVariants = cva("button", {
   variants: {
     variant: { default: "button-primary", outline: "button-outline", ghost: "button-ghost" },
-    size: { default: "", sm: "button-sm", icon: "button-icon" },
+    size: { default: "", sm: "button-sm", lg: "button-lg", icon: "button-icon" },
   },
   defaultVariants: { variant: "default", size: "default" },
 });

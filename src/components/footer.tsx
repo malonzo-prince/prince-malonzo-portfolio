@@ -1,5 +1,5 @@
 import { ArrowUp } from "lucide-react";
-import { profile } from "@/content/portfolio";
+import { navigation, profile } from "@/content/portfolio";
 import { Brand, ThemeToggle } from "@/components/header";
 
 export function Footer() {
@@ -8,29 +8,28 @@ export function Footer() {
   );
   return (
     <footer className="site-footer">
-      <div className="container">
-        <div className="footer-top">
-          <Brand footer />
-          <nav aria-label="Footer navigation">
-            <a href="#about">About</a>
-            <a href="#projects">Work</a>
-            <a href="#experience">Experience</a>
-            <a href="#client-stories">Client stories</a>
-            <a href="/#project-builder">Project builder</a>
-            <a href={profile.resume} download>
-              Resume
+      <div className="container footer-inner">
+        <Brand />
+        <nav aria-label="Footer navigation">
+          {navigation.map((item) => (
+            <a key={item.href} href={item.href}>
+              {item.label}
             </a>
-          </nav>
+          ))}
+          <a href={profile.resume} download>
+            Resume
+          </a>
+        </nav>
+        <div className="footer-actions">
+          <ThemeToggle />
           <a href="#home" className="back-to-top">
             Back to top
-            <ArrowUp size={15} />
+            <ArrowUp size={14} />
           </a>
         </div>
-        <div className="footer-bottom">
-          <p>© {year} Prince Barachiel Malonzo</p>
-          <span>Made with intention, in Manila.</span>
-          <ThemeToggle />
-        </div>
+      </div>
+      <div className="container footer-bottom">
+        <p>© {year} Prince Barachiel Malonzo · Manila, Philippines</p>
       </div>
     </footer>
   );

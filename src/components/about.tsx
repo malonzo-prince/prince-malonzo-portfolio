@@ -1,90 +1,61 @@
-import { ArrowUpRight, Braces, GraduationCap, Layers3, Smartphone } from "lucide-react";
-import { profile } from "@/content/portfolio";
+import { FlaskConical, Layers, Plug } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 
-const capabilities = [
+const focus = [
   {
-    icon: Braces,
-    title: "From front to back",
-    text: "Interfaces, APIs, authentication, and the systems that connect them.",
+    icon: Layers,
+    title: "Web & mobile apps",
+    text: "Frontend and backend features with React, Next.js, Node.js, and Flutter, from internal systems to client applications.",
   },
   {
-    icon: Smartphone,
-    title: "Across screens",
-    text: "Responsive websites and mobile applications designed around people.",
+    icon: Plug,
+    title: "APIs & integrations",
+    text: "REST APIs, third-party services, SSO and OAuth sign-in, and the databases behind them.",
   },
   {
-    icon: Layers3,
-    title: "Beyond the build",
-    text: "Testing, deployment, collaboration, and the details that make software work.",
+    icon: FlaskConical,
+    title: "Testing & quality",
+    text: "Playwright end-to-end automation, regression and integration testing, and clear defect reports.",
   },
 ];
 
 export function About() {
   return (
-    <section id="about" className="section section-anchor about-section">
-      <div className="container">
-        <div className="about-grid">
-          <Reveal>
-            <SectionHeading
-              number="01"
-              label="A little about me"
-              title={
-                <>
-                  Curiosity is where
-                  <br />
-                  it all starts<span className="accent">.</span>
-                </>
-              }
-            />
-            <div className="education-note">
-              <GraduationCap size={19} />
-              <span>
-                BS Information Technology
-                <br />
-                <strong>Magna Cum Laude, Class of 2026</strong>
-              </span>
-            </div>
-          </Reveal>
-          <Reveal className="about-story">
-            <p className="about-lead">
-              I like understanding how things work.
-              <br />
-              <span>Then making them work better.</span>
-            </p>
-            <p>
-              I’m Prince, a Full Stack Developer based in Manila. My background spans web and mobile
-              applications, with hands-on experience translating requirements into interfaces,
-              backend features, and working systems.
-            </p>
-            <p>
-              I graduated from National University–Mall of Asia with a specialization in Mobile and
-              Web Applications. Along the way, I’ve worked on internal and client projects, used
-              AI-powered development tools, supported API integrations, deployment, and QA, and
-              coordinated a team of 17 interns.
-            </p>
-            <p>
-              What I enjoy most is connecting the pieces: a useful idea, a considered interface, and
-              the logic that brings it all together.
-            </p>
-            <a className="text-link" href={profile.resume} download>
-              Get to know my background
-              <ArrowUpRight size={16} />
-            </a>
-          </Reveal>
-        </div>
-        <Reveal className="capabilities">
-          {capabilities.map(({ icon: Icon, title, text }, i) => (
-            <div className="capability" key={title}>
-              <span className="capability-icon">
-                <Icon size={23} strokeWidth={1.5} />
-              </span>
-              <span className="mono capability-number">0{i + 1}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </div>
-          ))}
+    <section id="about" className="section" aria-labelledby="about-title">
+      <div className="container about-grid">
+        <Reveal>
+          <SectionHeading
+            id="about-title"
+            label="About"
+            title="I build software and make sure it works."
+          />
+        </Reveal>
+        <Reveal className="about-copy">
+          <p>
+            I’m Prince, a full-stack developer based in Manila. I graduated magna cum laude from
+            National University – Mall of Asia with a BS in Information Technology, specializing in
+            mobile and web applications.
+          </p>
+          <p>
+            At Microgenesis Business Systems I went from an 800-hour internship, where I led a team
+            of 17 interns, to a full-time developer role building features, integrating APIs, and
+            automating tests. I also take on freelance work for small businesses and capstone
+            projects.
+          </p>
+        </Reveal>
+        <Reveal className="focus-wrap">
+          <ul className="focus-grid">
+            {focus.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="focus-card">
+                <span className="focus-icon" aria-hidden="true">
+                  <Icon size={20} strokeWidth={1.75} />
+                </span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </div>
     </section>

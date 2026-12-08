@@ -6,8 +6,8 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/project-builder",
-        destination: "/#project-builder",
-        permanent: true,
+        destination: "/#contact",
+        permanent: false,
       },
     ];
   },

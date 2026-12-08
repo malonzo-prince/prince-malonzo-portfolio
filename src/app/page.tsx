@@ -4,10 +4,8 @@ import { About } from "@/components/about";
 import { Projects } from "@/components/projects";
 import { GitHubActivity } from "@/components/github-activity";
 import { Skills } from "@/components/skills";
-import { ClientStories } from "@/components/client-stories";
 import { Experience } from "@/components/experience";
 import { Credentials } from "@/components/credentials";
-import { ProjectBlueprint } from "@/components/project-blueprint";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 import { profile } from "@/content/portfolio";
@@ -39,13 +37,11 @@ export default async function Home() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <About />
-        <Projects />
-        <GitHubActivity calendar={calendar} />
-        <Skills />
         <Experience />
+        <Projects />
+        <Skills />
         <Credentials />
-        <ClientStories />
-        <ProjectBlueprint />
+        <GitHubActivity calendar={calendar} />
         <Contact />
       </main>
       <Footer />

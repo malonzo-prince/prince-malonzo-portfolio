@@ -28,6 +28,8 @@ export const metadata: Metadata = {
     "Philippines",
     "React",
     "Next.js",
+    "Playwright",
+    "QA Automation",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -50,8 +52,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafaf7" },
-    { media: "(prefers-color-scheme: dark)", color: "#101214" },
+    { media: "(prefers-color-scheme: light)", color: "#fbfbfa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d0f12" },
   ],
 };
 

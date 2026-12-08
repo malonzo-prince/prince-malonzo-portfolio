@@ -112,7 +112,7 @@ export function GitHubGraph({ calendar }: { calendar: ContributionCalendar }) {
       </div>
       <div className="calendar-footer">
         <span className="calendar-detail" role="status" aria-live="polite">
-          {selected ? describe(selected) : "Little green squares. A bigger picture."}
+          {selected ? describe(selected) : "Hover or focus a day to see its contributions."}
         </span>
         <div className="calendar-legend">
           <span>Less</span>

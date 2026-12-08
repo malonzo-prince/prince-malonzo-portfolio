@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
-import { ArrowUpRight, Menu, Moon, Sun } from "lucide-react";
-import { navigation } from "@/content/portfolio";
+import { Download, Menu, Moon, Sun } from "lucide-react";
+import { navigation, profile } from "@/content/portfolio";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -25,54 +25,56 @@ export function ThemeToggle() {
       aria-label="Toggle light and dark theme"
       title="Toggle light and dark theme"
     >
-      <Sun className="theme-sun" size={19} />
-      <Moon className="theme-moon" size={19} />
+      <Sun className="theme-sun" size={18} />
+      <Moon className="theme-moon" size={18} />
     </Button>
   );
 }
 
-export function Brand({ footer = false }: { footer?: boolean }) {
+export function Brand() {
   return (
-    <a
-      href="#home"
-      className={`brand${footer ? " brand-footer" : ""}`}
-      aria-label="Prince Malonzo, back to top"
-    >
-      <span className="brand-mark">
-        pm<span>.</span>
+    <a href="#home" className="brand" aria-label="Prince Malonzo, back to top">
+      <span className="brand-mark" aria-hidden="true">
+        PM
       </span>
-      <span className="brand-wordmark">
-        prince<span className="brand-dot">.</span>malonzo
-      </span>
+      <span className="brand-name">Prince Malonzo</span>
     </a>
   );
 }
 
 export function Header() {
   const [active, setActive] = useState("");
+  const [scrolled, setScrolled] = useState(false);
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) if (entry.isIntersecting) setActive(`#${entry.target.id}`);
       },
-      { rootMargin: "-20% 0px -60% 0px" },
+      { rootMargin: "-30% 0px -60% 0px" },
     );
     document.querySelectorAll("main section[id]").forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (
-    <header className="site-header">
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="container header-inner">
         <Brand />
         <nav className="desktop-nav" aria-label="Main navigation">
           {navigation.map((item) => {
-            const isActive = active === item.href.slice(item.href.indexOf("#"));
+            const isActive = active === item.href;
             return (
               <a
                 key={item.href}
                 href={item.href}
-                className={isActive ? "active" : ""}
+                className={isActive ? "active" : undefined}
                 aria-current={isActive ? "location" : undefined}
               >
                 {item.label}
@@ -82,9 +84,10 @@ export function Header() {
         </nav>
         <div className="header-actions">
           <ThemeToggle />
-          <Button asChild size="sm" variant="outline" className="header-contact">
-            <a href="#contact">
-              Let’s talk <ArrowUpRight size={15} />
+          <Button asChild size="sm" className="header-resume">
+            <a href={profile.resume} download>
+              <Download size={15} />
+              Resume
             </a>
           </Button>
           <Dialog>
@@ -95,29 +98,27 @@ export function Header() {
                 className="mobile-menu-trigger"
                 aria-label="Open navigation"
               >
-                <Menu size={22} />
+                <Menu size={20} />
               </Button>
             </DialogTrigger>
             <DialogContent className="mobile-navigation">
               <DialogTitle className="sr-only">Navigation</DialogTitle>
               <DialogDescription className="sr-only">
-                Explore Prince Malonzo’s portfolio.
+                Jump to a section of Prince Malonzo’s portfolio.
               </DialogDescription>
-              <span className="mobile-brand">
-                prince<span>.</span>malonzo
-              </span>
               <nav aria-label="Mobile navigation">
-                {navigation.map((item, i) => (
+                {navigation.map((item) => (
                   <DialogClose key={item.href} asChild>
-                    <a href={item.href}>
-                      <span className="mono">0{i + 1}</span>
-                      {item.label}
-                      <ArrowUpRight size={24} />
-                    </a>
+                    <a href={item.href}>{item.label}</a>
                   </DialogClose>
                 ))}
               </nav>
-              <p className="eyebrow">Full Stack Developer · Manila, PH</p>
+              <Button asChild>
+                <a href={profile.resume} download>
+                  <Download size={16} />
+                  Download resume
+                </a>
+              </Button>
             </DialogContent>
           </Dialog>
         </div>

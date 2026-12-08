@@ -1,65 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowUpRight, Check, LoaderCircle } from "lucide-react";
 import { profile } from "@/content/portfolio";
 import { Button } from "@/components/ui/button";
 import { hasControlCharacters } from "@/lib/text";
-import { addContactDraft } from "@/lib/contact-drafts";
 
 type FieldErrors = Partial<Record<"name" | "email" | "message", string>>;
 
 export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
-  const messageRef = useRef<HTMLTextAreaElement>(null);
-  const feedbackAddition = useRef<string | undefined>(undefined);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<{
     kind: "idle" | "sending" | "success" | "error";
     message: string;
   }>({ kind: "idle", message: "" });
-
-  useEffect(() => {
-    function fillBrief(event: Event) {
-      if (
-        !(event instanceof CustomEvent) ||
-        typeof event.detail?.message !== "string" ||
-        !messageRef.current
-      )
-        return;
-      const isFeedback = event.detail.source === "feedback";
-      if (isFeedback) {
-        const next = addContactDraft(
-          messageRef.current.value,
-          event.detail.message,
-          feedbackAddition.current,
-        );
-        if (next === null) {
-          setStatus({
-            kind: "error",
-            message:
-              "Your current draft is too long to add this request. Shorten your message and try again.",
-          });
-          return;
-        }
-        messageRef.current.value = next;
-        feedbackAddition.current = event.detail.message.trim();
-      } else {
-        messageRef.current.value = event.detail.message.slice(0, 5000);
-        feedbackAddition.current = undefined;
-      }
-      event.detail.accepted = true;
-      setErrors({});
-      setStatus({
-        kind: "idle",
-        message: isFeedback
-          ? "Your feedback is ready below. Add your name and email, then send it for review."
-          : "Your project blueprint is ready below. Add a little about your idea, then send it over.",
-      });
-    }
-    window.addEventListener("portfolio:brief", fillBrief);
-    return () => window.removeEventListener("portfolio:brief", fillBrief);
-  }, []);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -130,10 +85,7 @@ export function ContactForm() {
       noValidate
       aria-label="Contact Prince"
     >
-      <div className="form-heading">
-        <h3>Tell me what you have in mind.</h3>
-        <span className="mono">SAY HELLO ↗</span>
-      </div>
+      <h3 className="form-title">Send a message</h3>
       <div className="form-row">
         <div className="form-field">
           <label htmlFor="contact-name">
@@ -183,11 +135,10 @@ export function ContactForm() {
           Your message<span>*</span>
         </label>
         <textarea
-          ref={messageRef}
           id="contact-message"
           name="message"
           rows={6}
-          placeholder="A project, an opportunity, or just a good conversation…"
+          placeholder="Tell me about your project or role…"
           required
           minLength={20}
           maxLength={5000}
@@ -200,7 +151,7 @@ export function ContactForm() {
           </span>
         ) : (
           <span id="message-help" className="form-help">
-            A little context goes a long way. At least 20 characters.
+            At least 20 characters.
           </span>
         )}
       </div>

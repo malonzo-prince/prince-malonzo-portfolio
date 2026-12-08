@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("desktop page, live GitHub activity, project filters, and accessible dialogs", async ({
+test("desktop page shows resume content, featured project, and GitHub activity", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -11,94 +11,54 @@ test("desktop page, live GitHub activity, project filters, and accessible dialog
       errors.push(message.text());
   });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Prince Barachiel Malonzo." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Prince Barachiel Malonzo.");
   await expect(page.locator(".portrait-image")).toBeVisible();
-  await expect(page.locator(".contribution-day").first()).toBeAttached();
+
+  const experience = page.locator("#experience");
+  await expect(experience.getByText("May 2026 – December 2026")).toBeVisible();
+  await expect(
+    experience.getByRole("heading", { name: "Junior Full Stack Developer", exact: true }),
+  ).toBeVisible();
+  await expect(experience.getByText("December 2025 – April 2026")).toBeVisible();
+  await expect(experience.getByText("Led 17 interns", { exact: false })).toBeVisible();
+  await expect(experience.getByText("February 2026 – Present")).toBeVisible();
+
+  const project = page.locator("#projects article");
+  await expect(project).toHaveCount(1);
+  await expect(project.getByRole("heading", { name: /ImmaCare/ })).toBeVisible();
+  const live = project.getByRole("link", { name: "Visit live site" });
+  await expect(live).toHaveAttribute("href", "https://www.immacare-clinic.it.com/");
+  await expect(live).toHaveAttribute("rel", "noopener noreferrer");
+  for (const technology of ["Next.js", "Tailwind CSS", "TypeScript", "MongoDB", "Express.js"]) {
+    await expect(project.getByText(technology, { exact: true })).toBeVisible();
+  }
+
+  await expect(page.locator(".skill-group")).toHaveCount(9);
+  await expect(page.getByRole("heading", { name: "QA & test automation" })).toBeVisible();
+
+  const logo = page.getByRole("img", { name: "National University Philippines logo" });
+  await logo.scrollIntoViewIfNeeded();
+  await expect(logo).not.toHaveJSProperty("naturalWidth", 0);
+
   expect(await page.locator("button.contribution-day").count()).toBeGreaterThanOrEqual(300);
-  expect(
-    await page.locator("button.contribution-day:not(.contribution-level-0)").count(),
-  ).toBeGreaterThan(0);
-  const clinicProject = page.getByRole("button", {
-    name: "Explore ImmaCare — Clinic Management System",
-    exact: true,
-  });
-  for (const platform of ["Web", "Mobile"]) {
-    await page.getByRole("button", { name: platform, exact: true }).click();
-    await expect(page.locator(".project-card")).toHaveCount(2);
-    await expect(clinicProject).toBeVisible();
-    await expect(clinicProject).toContainText("WEB & MOBILE APPLICATION");
+
+  for (const removed of ["#project-builder", "#client-stories"]) {
+    await expect(page.locator(removed)).toHaveCount(0);
   }
-  await clinicProject.click();
-  const clinicDialog = page.getByRole("dialog");
-  await expect(
-    clinicDialog.getByRole("heading", { name: "ImmaCare — Clinic Management System" }),
-  ).toBeVisible();
-  await expect(clinicDialog).toContainText("Live project / Web & Mobile");
-  await expect(clinicDialog.locator(".project-disclosure")).toHaveCount(0);
-  await expect(clinicDialog.getByRole("link", { name: "Visit project" })).toHaveAttribute(
-    "href",
-    "https://www.immacare-clinic.it.com/",
-  );
-  await expect(clinicDialog.getByRole("link", { name: "Visit project" })).toHaveAttribute(
-    "rel",
-    "noopener noreferrer",
-  );
-  for (const technology of [
-    "Next.js",
-    "Tailwind CSS",
-    "TypeScript",
-    "MongoDB",
-    "Node.js",
-    "Express.js",
-  ]) {
-    await expect(clinicDialog.getByText(technology, { exact: true })).toBeVisible();
-  }
-  await expect(clinicDialog.getByRole("img")).not.toHaveJSProperty("naturalWidth", 0);
-  await page.screenshot({
-    path: "test-results/immacare-project-desktop.png",
-    animations: "disabled",
-  });
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).toHaveCount(0);
-  await page
-    .getByRole("button", { name: "Explore A city in your pocket., sample concept" })
-    .click();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await expect(
-    page.getByText("This is an illustrative project concept", { exact: false }),
-  ).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).toHaveCount(0);
-  await page.getByRole("button", { name: "All work" }).click();
-  await expect(page.locator(".project-card")).toHaveCount(3);
+
   const response = await page.request.get("/resume/prince-barachiel-malonzo-resume.pdf");
   expect(response.status()).toBe(200);
   expect(response.headers()["content-type"]).toContain("application/pdf");
   expect(errors).toEqual([]);
 });
 
-test("theme persists and skills and experience respond to input", async ({ page }) => {
+test("theme toggle persists across reloads", async ({ page }) => {
   await page.goto("/");
   await page.emulateMedia({ colorScheme: "light" });
   await page.getByRole("button", { name: "Toggle light and dark theme" }).first().click();
   await expect(page.locator("html")).toHaveClass(/dark/);
   await page.reload();
   await expect(page.locator("html")).toHaveClass(/dark/);
-  await page.getByRole("button", { name: "Workflow", exact: true }).click();
-  await expect(page.locator(".skill-group")).toHaveCount(4);
-  await expect(page.getByRole("heading", { name: "Testing & quality", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "All skills", exact: true }).click();
-  await page.getByRole("button", { name: "Explore the full toolkit" }).click();
-  await expect(page.locator(".skill-group")).toHaveCount(11);
-  const internship = page.locator(".experience-item").last();
-  await internship.getByRole("button").click();
-  await expect(
-    internship.getByText("Led and coordinated a team of 17 interns", { exact: false }),
-  ).toBeVisible();
-  await page.evaluate(() => {
-    (document.activeElement as HTMLElement)?.blur();
-    window.scrollTo({ top: 0, behavior: "instant" });
-  });
   await page.screenshot({
     path: "test-results/portfolio-desktop-dark.png",
     fullPage: true,
@@ -115,20 +75,6 @@ test("mobile menu, form validation, keyboard calendar, and responsive widths", a
     .getByRole("navigation", { name: "Mobile navigation" })
     .getByRole("link", { name: "Contact" })
     .click();
-  await expect(page.getByRole("dialog")).toHaveCount(0);
-  await page.getByRole("button", { name: "Explore ImmaCare — Clinic Management System" }).click();
-  const clinicDialog = page.getByRole("dialog");
-  await expect(clinicDialog.getByRole("img")).not.toHaveJSProperty("naturalWidth", 0);
-  await clinicDialog.getByRole("link", { name: "Visit project" }).scrollIntoViewIfNeeded();
-  await expect(clinicDialog.getByRole("link", { name: "Visit project" })).toBeVisible();
-  expect(await clinicDialog.evaluate((dialog) => dialog.scrollWidth <= dialog.clientWidth)).toBe(
-    true,
-  );
-  await page.screenshot({
-    path: "test-results/immacare-project-mobile.png",
-    animations: "disabled",
-  });
-  await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.getByRole("button", { name: "Send message", exact: true }).click();
   await expect(page.getByText("Please enter a name between 2 and 80 characters.")).toBeVisible();
@@ -147,7 +93,6 @@ test("mobile menu, form validation, keyboard calendar, and responsive widths", a
   await expect(page.locator("button.contribution-day:focus")).toHaveCount(1);
   await page.keyboard.press("End");
   await expect(lastDay).toBeFocused();
-  await page.goto("/");
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.screenshot({
     path: "test-results/portfolio-mobile-light.png",
@@ -177,17 +122,16 @@ test("light and dark layouts meet automated accessibility checks", async ({ page
   await page.evaluate(() => {
     document.documentElement.classList.remove("dark");
     document.documentElement.classList.add("light");
+    window.scrollTo({ top: 0, behavior: "instant" });
   });
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.screenshot({
     path: "test-results/portfolio-desktop-light.png",
     fullPage: true,
     animations: "disabled",
   });
-  await page.screenshot({ path: "test-results/portfolio-hero-light.png", animations: "disabled" });
 });
 
-test("metadata, sitemap, Open Graph image, and invalid contact requests behave correctly", async ({
+test("metadata, sitemap, Open Graph image, old links, and invalid contact requests", async ({
   page,
   request,
 }) => {
@@ -201,109 +145,14 @@ test("metadata, sitemap, Open Graph image, and invalid contact requests behave c
   const image = await request.get("/opengraph-image");
   expect(image.status()).toBe(200);
   expect(image.headers()["content-type"]).toContain("image/png");
+  await page.goto("/project-builder");
+  await expect(page).toHaveURL(/\/#contact$/);
   const contact = await request.post("/api/contact", {
     headers: { Origin: new URL(page.url()).origin },
     data: { name: "Test" },
   });
   expect(contact.status()).toBe(400);
   expect((await contact.json()).message).toContain("check");
-});
-
-test("project builder supports shared URLs, refreshes, and older bookmarks", async ({ page }) => {
-  const heading = page.getByRole("heading", { name: "Your idea. A starting point." });
-  for (const path of ["/project-builder?from=shared", "/#project-builder", "/#blueprint"]) {
-    await page.goto(path);
-    await expect(heading).toBeInViewport();
-    if (path.startsWith("/project-builder")) {
-      await expect(page).toHaveURL(/\?from=shared#project-builder$/);
-    }
-    await page.reload();
-    await expect(heading).toBeInViewport();
-  }
-});
-
-test("freelance availability, university logo, and project blueprint work together", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await expect(page.getByRole("link", { name: "Open to freelance projects" })).toBeVisible();
-  const logo = page.getByRole("img", { name: "National University Philippines logo" });
-  await expect(logo).toBeAttached();
-  await logo.scrollIntoViewIfNeeded();
-  await expect(logo).not.toHaveJSProperty("naturalWidth", 0);
-  await page
-    .getByRole("navigation", { name: "Main navigation" })
-    .getByRole("link", { name: "Project builder" })
-    .click();
-  await expect(page).toHaveURL(/\/#project-builder$/);
-  await page.getByRole("button", { name: /Management system Organize/ }).click();
-  await expect(page.getByRole("button", { name: /Records & workflows Organize/ })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  await page.getByRole("button", { name: "Web + mobile", exact: true }).click();
-  await page.getByRole("button", { name: "Explore all features" }).click();
-  await page.getByRole("button", { name: /Maps & places Location/ }).click();
-  await expect(page.locator(".blueprint-summary h3")).toHaveText("Management system.");
-  await expect(page.locator(".blueprint-stack")).toContainText("Mapbox API");
-  await page
-    .getByLabel("Your ideas & customization")
-    .fill("A school management system with a custom dashboard.");
-  await page.getByRole("link", { name: "Let’s discuss this", exact: true }).click();
-  await expect(page.getByLabel("Your message")).toHaveValue(/Project type: Management system/);
-  await expect(page.getByLabel("Your message")).toHaveValue(/Platform: Web \+ mobile/);
-  await expect(page.getByLabel("Your message")).toHaveValue(
-    /school management system with a custom dashboard/,
-  );
-  await expect(page.getByLabel("Your message")).toHaveValue(/Maps & places/);
-  await expect(page.getByRole("link", { name: "Prefer Gmail? Compose an email" })).toHaveAttribute(
-    "href",
-    /mail\.google\.com/,
-  );
-  await page
-    .getByRole("navigation", { name: "Footer navigation" })
-    .getByRole("link", { name: "Project builder" })
-    .click();
-  await expect(page).toHaveURL(/\/#project-builder$/);
-  await expect(page.locator(".blueprint-summary h3")).toHaveText("Management system.");
-  await expect(
-    page
-      .getByRole("navigation", { name: "Main navigation" })
-      .getByRole("link", { name: "Project builder" }),
-  ).toHaveAttribute("aria-current", "location");
-});
-
-test("mobile project builder supports POS and an entirely custom project", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-  await page.getByRole("button", { name: "Open navigation" }).click();
-  await page
-    .getByRole("navigation", { name: "Mobile navigation" })
-    .getByRole("link", { name: "Project builder" })
-    .click();
-  await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(page).toHaveURL(/\/#project-builder$/);
-  await page.getByRole("button", { name: /Point of sale \(POS\) Sales/ }).click();
-  await expect(page.getByRole("button", { name: /Products & inventory Catalogs/ })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  await expect(page.getByRole("button", { name: /Sales & receipts Checkout/ })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  await expect(page.locator(".blueprint-summary h3")).toHaveText("Point of sale (POS).");
-  await page.getByRole("button", { name: /Something else A custom/ }).click();
-  await page.getByLabel("What kind of project?").fill("Equipment rental system");
-  await page
-    .getByLabel("Your ideas & customization")
-    .fill("Track rentals, returns, and overdue items.");
-  await expect(page.locator(".blueprint-summary h3")).toHaveText("Equipment rental system.");
-  await page.getByRole("link", { name: "Let’s discuss this", exact: true }).click();
-  await expect(page.getByLabel("Your message")).toHaveValue(/Equipment rental system/);
-  await expect(page.getByLabel("Your message")).toHaveValue(
-    /Track rentals, returns, and overdue items/,
-  );
 });
 
 test("contact submission shows provider acceptance and preserves messages on failure", async ({
@@ -317,6 +166,10 @@ test("contact submission shows provider acceptance and preserves messages on fai
   await expect(page.getByRole("link", { name: "EmailJS", exact: true })).toHaveAttribute(
     "href",
     "https://www.emailjs.com",
+  );
+  await expect(page.getByRole("link", { name: "Prefer Gmail? Compose an email" })).toHaveAttribute(
+    "href",
+    /mail\.google\.com/,
   );
   await page.route("**/api/contact", (route) =>
     route.fulfill({

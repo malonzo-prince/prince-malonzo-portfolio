@@ -23,35 +23,19 @@ npm run build
 npm start
 ```
 
-The browser suite uses an installed Google Chrome in an isolated test profile. It checks navigation, mobile layouts from 320px to 1440px, theme persistence, concept dialogs, skills, the experience timeline, GitHub calendar keyboard navigation, resume downloads, metadata, contact errors, and WCAG A/AA rules using axe. It does not send real emails. Install Chrome if it is missing, or adjust `channel` in `playwright.config.ts` to your installed browser.
+The browser suite uses an installed Google Chrome in an isolated test profile. It checks resume content (experience, featured project, skills, education), mobile layouts from 320px to 1440px, theme persistence, GitHub calendar keyboard navigation, resume downloads, metadata, contact errors, and WCAG A/AA rules using axe. The invalid-request check expects EmailJS to be configured; without it the endpoint answers 503. It does not send real emails. Install Chrome if it is missing, or adjust `channel` in `playwright.config.ts` to your installed browser.
 
 ## Content and assets
 
-- Edit **`src/content/portfolio.ts`** for profile details, skills, experience, certificates, social links, and projects.
-- Professional content is transcribed from the updated CV supplied on October 23, 2026. Exact employment titles and dates are retained; the public title is **Full Stack Developer**.
-- The latest supplied resume is served from `public/resume/prince-barachiel-malonzo-resume.pdf`.
-- The original 240×240 portrait was extracted from that resume without generating or retouching the person. Replace `public/images/prince-malonzo.png` with a higher-resolution original when available, retaining a square crop or adjusting `Hero`'s image dimensions.
-- **ImmaCare — Clinic Management System** is a published Web and Mobile project, linked to [the live site](https://www.immacare-clinic.it.com/). It appears under both platform filters. Its stack was supplied by Prince: Next.js, Tailwind CSS, TypeScript, MongoDB, Node.js, and Express.js. The local preview at `public/images/projects/immacare-clinic.webp` is a screenshot of the public landing page.
-- The other two project cards are **temporary, illustrative concepts requested by Prince**. Their interfaces, figures, suggested stacks, and descriptions are sample content. They are labelled on the cards and in their dialogs; they are not claims of completed work or client results.
-- To publish an actual project, replace its concept data, set `status: "published"`, and add its screenshot under `public/images/` with the `image`, `contribution`, `repository`, and `liveUrl` fields as appropriate. Only supplied links become buttons. No fake external links are shipped.
-- Freelance availability is shown in the hero and contact sections. Edit `profile.availability` to update the badge.
-- The National University shield is served locally from `public/images/national-university-logo.webp`. It is the unmodified 2× logo asset from [the university's official website](https://www.nu.edu.ph/), downloaded from its [official CDN](https://dboqplvzu03z6.cloudfront.net/web/production/assets/nu-avatar@2x-5015cf6469c728b152c96e2ee9efb68b453a002934450ab3f54755d9a29d0ea9.webp).
-
-## Project Blueprint
-
-Open **Project builder** from the desktop, mobile, or footer navigation. Visitors can start with a custom website, management system, point of sale (POS), e-commerce store, booking system, or an entirely custom project. Each category suggests relevant features that visitors can add or remove, including inventory, sales and receipts, records, reports, online payments, maps, and integrations. Web, mobile, and combined delivery remain separate choices.
-
-The section URL is `/#project-builder`. The shareable `/project-builder` path redirects there, and older `/#blueprint` bookmarks still open the builder.
-
-Visitors can name a custom project and describe its design, workflows, and other requirements. The interactive diagram updates the proposed application layers and toolkit. **Let's discuss this** fills the contact form with the category, platform, selected features, and customization notes; **Copy project brief** copies the same draft.
-
-This feature is deterministic and runs locally in the browser. It does not call an AI service, collect visitor choices, or invent prices, timelines, completed projects, or credentials. Toolkit suggestions are a conversation starter, not a fixed scope or quote. Edit `src/lib/blueprint.ts` to update its options.
-
-## Client stories and feedback
-
-The section URL is `/#client-stories`. **Share feedback** opens a form for the project, role/company, quote, and optional publication permission. Permission is unchecked by default. **Prepare feedback** adds a draft to the contact form; the client supplies their name and email and chooses when to send it through the existing EmailJS integration. Nothing is auto-published, and existing contact text is preserved. Oversized additions are rejected without truncating the draft.
-
-Approved stories live in **`src/content/client-stories.ts`**. There are no fabricated starter quotes. Until real entries are supplied, the section shows an invitation to share feedback. To publish a reviewed story, add an entry with `id`, `quote`, `clientName`, `projectName`, and a factual `contribution`, then set both `approvedForPublication` and `published` to `true`. Optional fields are `clientRole`, `company`, and a public HTTP(S) `projectUrl`. Only complete, approved, published entries appear. Each card connects the client's quote to the project and Prince's contribution.
+- Edit **`src/content/portfolio.ts`** for profile details, highlights, experience, skills, projects, education, and certifications.
+- Professional content matches the resume supplied on December 8, 2026, including **Junior Full Stack Developer, May 2026 – December 2026** at Microgenesis Business Systems.
+- The latest resume is served from `public/resume/prince-barachiel-malonzo-resume.pdf`.
+- The original 240×240 portrait was extracted from the resume without generating or retouching the person. Replace `public/images/prince-malonzo.png` with a higher-resolution original when available, keeping a square crop.
+- **ImmaCare — Clinic Management System** is the featured project, linked to [the live site](https://www.immacare-clinic.it.com/). Its stack was supplied by Prince: Next.js, Tailwind CSS, TypeScript, MongoDB, Node.js, and Express.js. The preview at `public/images/projects/immacare-clinic.webp` is a screenshot of the public landing page.
+- To add a project, append an entry to `projects` with its screenshot under `public/images/projects/`. Only supplied links (`liveUrl`, `repository`) become buttons.
+- Freelance availability is shown in the hero. Edit `profile.availability` to update it.
+- The National University shield is served locally from `public/images/national-university-logo.webp`. It is the unmodified 2× logo asset from [the university's official website](https://www.nu.edu.ph/).
+- The old `/project-builder` link redirects to the contact section. The project builder, client stories, and sample concept projects were removed in December 2026.
 
 ## GitHub contribution calendar
 
@@ -69,7 +53,7 @@ The calendar scrolls within its own region on small screens. A single day partic
 
 The contact form sends through **EmailJS** using the server-side `POST /api/contact` endpoint. Visitors stay on the portfolio, and a separate Gmail compose link is available as a fallback. EmailJS credentials never enter the browser bundle.
 
-Use the [EmailJS contact template and setup guide](email-templates/README.md) to configure the recipient, subject, and Reply-To address. The template receives only `name`, `email`, and `message`; project-builder briefs are included in `message`.
+Use the [EmailJS contact template and setup guide](email-templates/README.md) to configure the recipient, subject, and Reply-To address. The template receives only `name`, `email`, and `message`.
 
 To activate delivery:
 
@@ -90,7 +74,7 @@ The portfolio does not store messages in a database. EmailJS and the connected e
 2. Import the repository into Vercel and select the **Next.js** framework preset.
 3. Use `npm run build`; keep the output-directory setting at its framework default. Use a supported Node version that meets the package's engine requirement.
 4. Add the environment variables above. The existing URL in `.env.example` comes from the CV; update it if deploying to a different URL.
-5. Deploy, then check theme switching, resume download, GitHub activity, project links, contact delivery, and social previews on the production hostname.
+5. Deploy, then check theme switching, resume download, GitHub activity, the project link, contact delivery, and social previews on the production hostname.
 
 No paid plan or domain purchase is performed by the source code. A custom domain is optional. EmailJS account credentials are required for contact delivery.
 
