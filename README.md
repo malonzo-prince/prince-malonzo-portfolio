@@ -39,7 +39,7 @@ The browser suite uses an installed Google Chrome in an isolated test profile. I
 
 ## Command palette
 
-Press **Ctrl K** (or **⌘ K** on Mac), or use the **Quick actions** button in the header or hero, to open a searchable command menu. Visitors can jump to any section, open ImmaCare or CondoEase, request a mobile app, copy the email address, send an email, download the resume, open LinkedIn or GitHub, and switch the theme. Arrow keys, Home, End, Enter, and Escape work as expected; it follows the ARIA combobox and listbox pattern. Commands are defined in `src/components/command-palette.tsx` and are built from `src/content/portfolio.ts`, so new projects appear automatically.
+Press **Ctrl K** (or **⌘ K** on Mac), or use the **Quick actions** button in the header, to open a searchable command menu. Visitors can jump to any section, open ImmaCare or CondoEase, request a mobile app, copy the email address, send an email, download the resume, open LinkedIn or GitHub, and switch the theme. Arrow keys, Home, End, Enter, and Escape work as expected; it follows the ARIA combobox and listbox pattern. Commands are defined in `src/components/command-palette.tsx` and are built from `src/content/portfolio.ts`, so new projects appear automatically.
 
 ## GitHub contribution calendar
 

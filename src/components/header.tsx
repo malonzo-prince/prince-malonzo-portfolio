@@ -36,7 +36,7 @@ export function Brand() {
   return (
     <a href="#home" className="brand" aria-label="Prince Malonzo, back to top">
       <span className="brand-mark" aria-hidden="true">
-        pm<span>.</span>
+        PM
       </span>
       <span className="brand-name">Prince Malonzo</span>
     </a>

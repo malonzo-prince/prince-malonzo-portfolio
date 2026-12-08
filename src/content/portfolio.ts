@@ -10,7 +10,7 @@ export const profile = {
   resume: "/resume/prince-barachiel-malonzo-resume.pdf",
   roles: ["Full Stack Developer", "Quality Assurance", "Project Manager"],
   summary:
-    "I build web and mobile applications end to end, test them with Playwright automation and manual QA, and coordinate the people and timelines behind each release. IT graduate, magna cum laude, specializing in mobile and web applications.",
+    "I’m a developer in Manila. At Microgenesis Business Systems I build features for internal and client systems and write the Playwright tests that check them. As an intern there, I led a team of 17.",
   description:
     "Full Stack Developer in Manila, Philippines. Builds web and mobile applications, integrates APIs, and automates end-to-end tests with Playwright.",
 } as const;
@@ -26,7 +26,7 @@ export const navigation = [
 export const highlights = [
   { value: "Magna Cum Laude", label: "BS Information Technology, 2026" },
   { value: "Led 17 interns", label: "During an 800-hour internship" },
-  { value: "Full-time developer", label: "Junior Full Stack Developer at Microgenesis, 2026" },
+  { value: "Junior developer", label: "Full-time at Microgenesis, May to Dec 2026" },
   { value: "2 certifications", label: "Certiport ITS, JavaScript and HTML & CSS" },
 ] as const;
 

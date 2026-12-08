@@ -18,9 +18,8 @@ export function Contact() {
         <Reveal className="contact-intro">
           <SectionHeading
             id="contact-title"
-            label="Contact"
-            title="Let’s work together"
-            description="I’m open to freelance web and mobile projects. Send a message about your project, a role, or a question, and I’ll get back to you."
+            title="Contact"
+            description="I’m open to freelance web and mobile projects. Email me or use the form."
           />
           <ul className="channels">
             {channels.map(({ icon: Icon, label, value, href }) => (

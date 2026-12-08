@@ -11,12 +11,7 @@ export function Projects() {
     <section id="projects" className="section" aria-labelledby="projects-title">
       <div className="container">
         <Reveal className="section-top">
-          <SectionHeading
-            id="projects-title"
-            label="Work"
-            title="Featured projects"
-            description="Published web applications, each with a companion mobile app."
-          />
+          <SectionHeading id="projects-title" title="Projects" />
           <a className="text-link" href={profile.github} target="_blank" rel="noopener noreferrer">
             <Github size={16} />
             More on GitHub
@@ -49,13 +44,10 @@ export function Projects() {
                   />
                 </a>
                 <div className="project-body">
-                  <p className="project-platforms">
-                    {project.platforms.join(" & ")} application <span aria-hidden="true">·</span>{" "}
-                    Live
-                  </p>
+                  <p className="project-platforms">{project.platforms.join(" and ")}</p>
                   <h3 id={`${project.id}-title`}>
                     {project.name}
-                    <span> — {project.tagline}</span>
+                    <span>{project.tagline}</span>
                   </h3>
                   <p>{project.description}</p>
                   <ul className="project-features">
@@ -101,7 +93,7 @@ export function Projects() {
                   </div>
                   {project.mobileOnRequest && (
                     <p className="project-mobile-note">
-                      The mobile app isn’t public. Send a request and I’ll share access.
+                      The mobile app isn’t public. Ask and I’ll send it.
                     </p>
                   )}
                 </div>

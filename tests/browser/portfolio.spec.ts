@@ -28,7 +28,7 @@ test("desktop page shows resume content, featured project, and GitHub activity",
   );
   await expect(page.locator(".highlights")).toContainText("Led 17 interns");
   await expect(page.locator(".highlights")).toContainText("800-hour internship");
-  await expect(page.locator(".highlights")).toContainText("Junior Full Stack Developer");
+  await expect(page.locator(".highlights")).toContainText("Junior developer");
 
   const projects = page.locator("#projects article");
   await expect(projects).toHaveCount(2);

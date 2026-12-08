@@ -9,11 +9,7 @@ export function Credentials() {
     <section id="education" className="section" aria-labelledby="education-title">
       <div className="container">
         <Reveal>
-          <SectionHeading
-            id="education-title"
-            label="Education"
-            title="Education & certifications"
-          />
+          <SectionHeading id="education-title" title="Education" />
         </Reveal>
         <div className="credentials-grid">
           <Reveal className="card education-card">

@@ -7,12 +7,7 @@ export function Experience() {
     <section id="experience" className="section section-tinted" aria-labelledby="experience-title">
       <div className="container">
         <Reveal>
-          <SectionHeading
-            id="experience-title"
-            label="Experience"
-            title="Where I’ve worked"
-            description="From internship to full-time development, plus freelance work for small businesses."
-          />
+          <SectionHeading id="experience-title" title="Experience" />
         </Reveal>
         <div className="experience-list">
           {experience.map((company) => (
