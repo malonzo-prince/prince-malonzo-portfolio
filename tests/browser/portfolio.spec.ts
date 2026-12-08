@@ -23,14 +23,31 @@ test("desktop page shows resume content, featured project, and GitHub activity",
   await expect(experience.getByText("Led 17 interns", { exact: false })).toBeVisible();
   await expect(experience.getByText("February 2026 – Present")).toBeVisible();
 
-  const project = page.locator("#projects article");
-  await expect(project).toHaveCount(1);
-  await expect(project.getByRole("heading", { name: /ImmaCare/ })).toBeVisible();
-  const live = project.getByRole("link", { name: "Visit live site" });
-  await expect(live).toHaveAttribute("href", "https://www.immacare-clinic.it.com/");
-  await expect(live).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(page.locator(".hero-role")).toHaveText(
+    /Full Stack Developer.*Quality Assurance.*Project Manager/,
+  );
+  await expect(page.locator(".highlights")).toContainText("Led 17 interns");
+  await expect(page.locator(".highlights")).toContainText("800-hour internship");
+  await expect(page.locator(".highlights")).toContainText("Junior Full Stack Developer");
+
+  const projects = page.locator("#projects article");
+  await expect(projects).toHaveCount(2);
+  for (const [name, url] of [
+    ["ImmaCare", "https://immacare.site/"],
+    ["CondoEase", "https://www.condoease.site/"],
+  ]) {
+    const project = projects.filter({ has: page.getByRole("heading", { name: new RegExp(name) }) });
+    const live = project.getByRole("link", { name: "Visit live site" });
+    await expect(live).toHaveAttribute("href", url);
+    await expect(live).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(
+      project.getByRole("link", { name: `Request mobile app for ${name}` }),
+    ).toHaveAttribute("href", "#contact");
+    await project.scrollIntoViewIfNeeded();
+    await expect(project.locator("img")).not.toHaveJSProperty("naturalWidth", 0);
+  }
   for (const technology of ["Next.js", "Tailwind CSS", "TypeScript", "MongoDB", "Express.js"]) {
-    await expect(project.getByText(technology, { exact: true })).toBeVisible();
+    await expect(projects.first().getByText(technology, { exact: true })).toBeVisible();
   }
 
   await expect(page.locator(".skill-group")).toHaveCount(9);

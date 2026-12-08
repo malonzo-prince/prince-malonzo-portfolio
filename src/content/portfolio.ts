@@ -8,8 +8,9 @@ export const profile = {
   githubUsername: "malonzo-prince",
   linkedin: "https://www.linkedin.com/in/prince-barachiel-malonzo-614942389/",
   resume: "/resume/prince-barachiel-malonzo-resume.pdf",
+  roles: ["Full Stack Developer", "Quality Assurance", "Project Manager"],
   summary:
-    "Full-stack developer and IT graduate (magna cum laude) specializing in mobile and web applications. I build web applications, integrate APIs, and automate end-to-end tests with Playwright.",
+    "I build web and mobile applications end to end, test them with Playwright automation and manual QA, and coordinate the people and timelines behind each release. IT graduate, magna cum laude, specializing in mobile and web applications.",
   description:
     "Full Stack Developer in Manila, Philippines. Builds web and mobile applications, integrates APIs, and automates end-to-end tests with Playwright.",
 } as const;
@@ -24,8 +25,8 @@ export const navigation = [
 
 export const highlights = [
   { value: "Magna Cum Laude", label: "BS Information Technology, 2026" },
-  { value: "17 interns", label: "Led during internship" },
-  { value: "800 hours", label: "Internship before going full-time" },
+  { value: "Led 17 interns", label: "During an 800-hour internship" },
+  { value: "Full-time developer", label: "Junior Full Stack Developer at Microgenesis, 2026" },
   { value: "2 certifications", label: "Certiport ITS, JavaScript and HTML & CSS" },
 ] as const;
 
@@ -172,6 +173,7 @@ export type Project = {
   stack: string[];
   repository?: string;
   liveUrl?: string;
+  mobileOnRequest?: boolean;
   image: string;
 };
 
@@ -185,8 +187,22 @@ export const projects: Project[] = [
       "A web and mobile clinic management system connecting appointment booking, doctor schedules, patient records, and day-to-day clinic operations.",
     features: ["Appointment booking", "Doctor schedules", "Patient records", "Clinic operations"],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "MongoDB"],
-    liveUrl: "https://www.immacare-clinic.it.com/",
+    liveUrl: "https://immacare.site/",
+    mobileOnRequest: true,
     image: "/images/projects/immacare-clinic.webp",
+  },
+  {
+    id: "condoease",
+    name: "CondoEase",
+    tagline: "Condominium Management Platform",
+    platforms: ["Web", "Mobile"],
+    description:
+      "A platform for condominium communities that brings tenants, units, payments, and maintenance together in one place.",
+    features: ["Tenant management", "Unit tracking", "Payments", "Maintenance requests"],
+    stack: [],
+    liveUrl: "https://www.condoease.site/",
+    mobileOnRequest: true,
+    image: "/images/projects/condoease.webp",
   },
 ];
 

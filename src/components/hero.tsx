@@ -19,7 +19,19 @@ export function Hero() {
               Prince Barachiel Malonzo<span className="accent">.</span>
             </h1>
             <p className="hero-role">
-              {profile.title} <span aria-hidden="true">/</span> Web, mobile &amp; test automation
+              {profile.roles.map((role, index) => (
+                <span key={role}>
+                  {index > 0 && (
+                    <>
+                      <span className="sr-only">, </span>
+                      <span className="hero-role-sep" aria-hidden="true">
+                        |
+                      </span>
+                    </>
+                  )}
+                  {role}
+                </span>
+              ))}
             </p>
             <p className="hero-summary">{profile.summary}</p>
             <div className="hero-actions">
